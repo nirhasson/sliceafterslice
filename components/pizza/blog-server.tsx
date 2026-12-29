@@ -1,28 +1,8 @@
-"use client" // הופך את הרכיב לרכיב לקוח
-
-import { useEffect, useState } from "react"
 import { client, articlesQuery } from "@/lib/sanity"
 import { Blog } from "./blog"
 
-export default function BlogServer() {
-  const [posts, setPosts] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    async function fetchPosts() {
-      try {
-        const data = await client.fetch(articlesQuery)
-        setPosts(data)
-      } catch (error) {
-        console.error("Sanity fetch error:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchPosts()
-  }, [])
-
-  if (loading) return <div className="text-center font-mono py-10">Loading recipes...</div>
-
+// Fetched on the server so the article links are part of the HTML Google reads
+export default async function BlogServer() {
+  const posts = await client.fetch(articlesQuery)
   return <Blog posts={posts} />
 }

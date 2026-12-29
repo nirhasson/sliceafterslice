@@ -22,7 +22,7 @@ import {
   ExternalLink
 } from "lucide-react"
 import type { PizzaStyle, Recipe } from "@/lib/pizza-types"
-import { PIZZA_STYLES, calculateRecipe } from "@/lib/pizza-types"
+import { DEFAULT_BALLS, DEFAULT_BALL_WEIGHT, PIZZA_STYLES, calculateRecipe } from "@/lib/pizza-types"
 
 interface CalculatorProps {
   selectedStyle: PizzaStyle
@@ -30,21 +30,28 @@ interface CalculatorProps {
 }
 
 export function Calculator({ selectedStyle }: CalculatorProps) {
-  const [numBalls, setNumBalls] = useState(4)
-  const [ballWeight, setBallWeight] = useState(260)
-  const [recipe, setRecipe] = useState<Recipe | null>(null)
+  const [numBalls, setNumBalls] = useState(DEFAULT_BALLS)
+  const [ballWeight, setBallWeight] = useState(DEFAULT_BALL_WEIGHT)
+  // Start with a recipe for the default amounts, so the page is useful (and indexable) before any click.
+  // The amounts are stored with the recipe so its text always matches the grams shown.
+  const [{ recipe, balls, weight }, setResult] = useState<{ recipe: Recipe; balls: number; weight: number }>(() => ({
+    recipe: calculateRecipe(DEFAULT_BALL_WEIGHT, DEFAULT_BALLS, selectedStyle),
+    balls: DEFAULT_BALLS,
+    weight: DEFAULT_BALL_WEIGHT,
+  }))
 
   const config = PIZZA_STYLES[selectedStyle]
 
   const handleCalculate = () => {
-    const result = calculateRecipe(ballWeight, numBalls, selectedStyle)
-    setRecipe(result)
+    setResult({
+      recipe: calculateRecipe(ballWeight, numBalls, selectedStyle),
+      balls: numBalls,
+      weight: ballWeight,
+    })
   }
 
   const handleShareRecipe = async () => {
-    if (!recipe) return
-
-    const shareText = `${config.name} Recipe (${numBalls} balls, ${ballWeight}g each):
+    const shareText = `${config.name} Recipe (${balls} balls, ${weight}g each):
     
 Flour: ${recipe.flour}g
 Water: ${recipe.water}g
@@ -143,45 +150,43 @@ Made with SliceAfterSlice`
       </Card>
 
       {/* Recipe Results */}
-      {recipe && (
-        <Card className="border-primary/20 bg-card animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="text-xl">המתכון שלך</CardTitle>
-                <CardDescription>
-                  {numBalls} כדורים, {ballWeight}ג כדור
-                </CardDescription>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleShareRecipe}
-                className="bg-transparent"
-              >
-                <Share2 className="h-4 w-4 mr-2" />
-                שתף
-              </Button>
+      <Card className="border-primary/20 bg-card animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="text-xl"><h2 className="font-sans">המתכון שלך</h2></CardTitle>
+              <CardDescription>
+                {balls} כדורים, {weight}ג כדור
+              </CardDescription>
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <IngredientRow icon={Wheat} label="קמח" amount={`${recipe.flour}g`} />
-            <IngredientRow icon={Droplets} label="מים" amount={`${recipe.water}g`} />
-            <IngredientRow icon={Circle} label="מלח" amount={`${recipe.salt}g`} />
-            <IngredientRow icon={Clock} label="שמרים" amount={`${recipe.yeast}g`} />
-            {recipe.oil > 0 && (
-              <IngredientRow icon={Droplets} label="שמן זית" amount={`${recipe.oil}g`} />
-            )}
-          </CardContent>
-        </Card>
-      )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleShareRecipe}
+              className="bg-transparent"
+            >
+              <Share2 className="h-4 w-4 mr-2" />
+              שתף
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <IngredientRow icon={Wheat} label="קמח" amount={`${recipe.flour}g`} />
+          <IngredientRow icon={Droplets} label="מים" amount={`${recipe.water}g`} />
+          <IngredientRow icon={Circle} label="מלח" amount={`${recipe.salt}g`} />
+          <IngredientRow icon={Clock} label="שמרים" amount={`${recipe.yeast}g`} />
+          {recipe.oil > 0 && (
+            <IngredientRow icon={Droplets} label="שמן זית" amount={`${recipe.oil}g`} />
+          )}
+        </CardContent>
+      </Card>
 
       {/* Kneading Instructions */}
       <Card className="border-border/50">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Hand className="h-5 w-5 text-primary" />
-            לישה
+            <h2 className="font-sans">לישה</h2>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -212,7 +217,7 @@ Made with SliceAfterSlice`
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Timer className="h-5 w-5 text-primary" />
-            תפיחה
+            <h2 className="font-sans">תפיחה</h2>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -243,7 +248,7 @@ Made with SliceAfterSlice`
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Flame className="h-5 w-5 text-primary" />
-            אפייה
+            <h2 className="font-sans">אפייה</h2>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -268,7 +273,7 @@ Made with SliceAfterSlice`
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-lg">
               <Youtube className="h-5 w-5 text-red-500" />
-              למד עוד
+              <h2 className="font-sans">למד עוד</h2>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">

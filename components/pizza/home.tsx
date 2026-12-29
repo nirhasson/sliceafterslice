@@ -3,12 +3,14 @@
 import { Navigation } from "@/components/pizza/navigation"
 import { PizzaCard } from "@/components/pizza/pizza-card"
 import { Newsletter } from "@/components/pizza/newsletter"
+import { RelatedArticles } from "@/components/pizza/related-articles"
+import type { ArticleCard } from "@/lib/articles"
 import { useLanguage } from "@/lib/language-context"
 import { PIZZA_STYLES, type PizzaStyle } from "@/lib/pizza-types"
 import { SiteFooter } from "@/components/pizza/site-footer"
 import { HamburgerMenu } from "@/components/pizza/hamburger-menu"
 
-export function Home() {
+export function Home({ articles }: { articles: ArticleCard[] }) {
   const { t } = useLanguage()
 
   return (
@@ -46,7 +48,8 @@ export function Home() {
         {/* הניווט החדש שמוביל לעמודים נפרדים */}
         <Navigation />
 
-        <p className="text-sm text-muted-foreground text-center mt-6 mb-2">
+        <h2 className="text-2xl font-black text-center mt-8">מחשבון פיצה ובצק</h2>
+        <p className="text-sm text-muted-foreground text-center mt-2 mb-2">
           מתכונים לכל סוגי הפיצות בהתאמה לפי כדורי הבצק שתרצו להכין. בחרו את סגנון הפיצה שתרצו וקבלו את המתכון המלא
         </p>
 
@@ -67,6 +70,8 @@ export function Home() {
             ))}
           </div>
         </main>
+
+        <RelatedArticles title="מהמגזין" articles={articles} />
 
         <div className="mt-12">
           <Newsletter />

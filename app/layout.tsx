@@ -23,7 +23,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.sliceafterslice.co.il'),
   title: 'מחשבון פיצה ובצק מקצועי | Slice After Slice - מגזין הפיצה של ישראל',
   description: 'מחשבון פיצה ובצק מקצועי - חישוב כמויות, אחוזי מים, ומשקל כדור. מתכונים, מדריכים ומדריך פיצריות לישראל.',
-  generator: 'v0.app',
+  openGraph: {
+    type: 'website',
+    siteName: 'Slice After Slice',
+    locale: 'he_IL',
+    images: ['/images/neapolitan-pizza.jpg'],
+  },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [
       {

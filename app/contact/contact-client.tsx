@@ -43,9 +43,9 @@ export function ContactClient() {
               <span className="text-xs font-black uppercase tracking-widest text-muted-foreground font-mono">
                 צור קשר
               </span>
-              <h2 className="text-4xl font-black leading-none mt-1 uppercase tracking-tighter">
+              <h1 className="text-4xl font-black leading-none mt-1 uppercase tracking-tighter">
                 דברו איתנו
-              </h2>
+              </h1>
             </div>
 
             <p className="text-muted-foreground leading-relaxed text-sm">

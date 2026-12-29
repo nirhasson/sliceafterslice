@@ -226,7 +226,7 @@ export const PIZZA_STYLES: Record<PizzaStyle, PizzaStyleConfig> = {
     ]
   },
   sicilian: {
-    name: "פיצה סיצילאנית",
+    name: "פיצה סיציליאנית",
     description: "עבה, ספוגית ומרובעת. בסיס דמוי פוקצ'ה עם רוטב עגבניות עשיר",
     hydration: 68,
     salt: 2.5,
@@ -258,11 +258,14 @@ export const PIZZA_STYLES: Record<PizzaStyle, PizzaStyleConfig> = {
       ]
     },
     youtubeLinks: [
-      { title: "מתכון פיצה סיצילאנית", url: "https://www.youtube.com/watch?v=SXFch6pMdDs", channel: "Alexandra's Kitchen" },
+      { title: "מתכון פיצה סיציליאנית", url: "https://www.youtube.com/watch?v=SXFch6pMdDs", channel: "Alexandra's Kitchen" },
       { title: "ספינצ'ונה אותנטי", url: "https://www.youtube.com/watch?v=gtT34bqAhsw", channel: "Gozney" }
     ]
   }
 }
+
+export const DEFAULT_BALLS = 4
+export const DEFAULT_BALL_WEIGHT = 260
 
 export interface Recipe {
   flour: number

@@ -78,12 +78,11 @@ export const pizzaStyleBySlugQuery = `
 `
 
 export const articlesQuery = `
-  *[_type == "article"] | order(publishedAt desc) {
+  *[_type == "article" && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc) {
     _id,
     title,
-    slug, // 👈 הוספנו את השדה הזה
+    slug,
     excerpt,
-    content,
     publishedAt,
     mainImage,
     tags

@@ -17,12 +17,12 @@ export function SiteHeader() {
         </div>
 
         <Link href="/">
-          <h1
-            className="text-5xl md:text-6xl font-black text-primary tracking-tighter leading-none text-center hover:text-foreground transition-colors duration-200"
+          <span
+            className="block text-5xl md:text-6xl font-black text-primary tracking-tighter leading-none text-center hover:text-foreground transition-colors duration-200"
             style={{ fontFamily: 'Impact, "Arial Black", sans-serif', letterSpacing: "-0.03em" }}
           >
             SLICE AFTER SLICE
-          </h1>
+          </span>
         </Link>
       </header>
 
